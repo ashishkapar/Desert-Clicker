@@ -67,14 +67,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.content.ContextCompat
+import android.util.Log
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.example.dessertclicker.data.Datasource
 import com.example.dessertclicker.model.Dessert
 import com.example.dessertclicker.ui.theme.DessertClickerTheme
-
+private const val TAG = "MainActivity"
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        Log.i(TAG,"onCreate Called")
         setContent {
             DessertClickerTheme {
                 // A surface container using the 'background' color from the theme
@@ -88,9 +92,33 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+    override fun onStart(){
+        super.onStart()
+        Log.i(TAG,"onStart Called")
+    }
+    override fun onResume(){
+        super.onResume()
+        Log.i(TAG,"onResume Called")
+    }
+    override fun onRestart(){
+        super.onRestart()
+        Log.i(TAG,"onRestart Called")
+    }
+    override fun onStop(){
+        super.onStop()
+        Log.i(TAG,"onStop Called")
+    }
+    override fun onDestroy(){
+        super.onDestroy()
+        Log.i(TAG,"onDestroy Called")
+    }
+    override fun onPause(){
+        super.onPause()
+        Log.i(TAG,"onPause Called")
+    }
 }
 
-/**
+/**-
  * Determine which dessert to show.
  */
 fun determineDessertToShow(
@@ -144,8 +172,8 @@ private fun DessertClickerApp(
     desserts: List<Dessert>
 ) {
 
-    var revenue by remember { mutableStateOf(0) }
-    var dessertsSold by remember { mutableStateOf(0) }
+    var revenue by rememberSaveable { mutableStateOf(0) }
+    var dessertsSold by rememberSaveable { mutableStateOf(0) }
 
     val currentDessertIndex by remember { mutableStateOf(0) }
 
